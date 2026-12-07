@@ -1,0 +1,6 @@
+{
+  "name": "IMPOSSIBLE CHALLENGE — 3D Neon Arcade",
+  "description": "Dash, double-jump, and slide across 100 glowing neon 3D gauntlets. Dodge rotating blades, crumbling bridges, and molten lava.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

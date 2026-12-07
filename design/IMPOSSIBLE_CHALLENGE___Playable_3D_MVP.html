@@ -1,0 +1,1457 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>IMPOSSIBLE CHALLENGE — 3D Neon Arcade</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="df50dd790bf96f0a===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#DBFCFF',
+        'on-primary': '#00363A',
+        'primary-container': '#00F0FF',
+        'on-primary-container': '#00363A',
+        'secondary': '#FFB1C5',
+        'on-secondary': '#65002F',
+        'secondary-container': '#E30071',
+        'on-secondary-container': '#FFFBFF',
+        'tertiary': '#E0B6FF',
+        'on-tertiary': '#4C007D',
+        'tertiary-container': '#9F50DF',
+        'on-tertiary-container': '#060606',
+        'success': '#00E676',
+        'on-success': '#003819',
+        'warning': '#FFD600',
+        'on-warning': '#332A00',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+        'error-container': '#93000A',
+        'on-error-container': '#FFDAD6',
+        'background': '#11131E',
+        'on-background': '#E1E1F2',
+        'surface': '#11131E',
+        'surface-dim': '#0C0E19',
+        'surface-bright': '#373845',
+        'surface-container-lowest': '#0C0E19',
+        'surface-container-low': '#191B26',
+        'surface-container': '#1D1F2B',
+        'surface-container-high': '#272935',
+        'surface-container-highest': '#323440',
+        'on-surface': '#E1E1F2',
+        'surface-variant': '#3B494B',
+        'on-surface-variant': '#B9CACB',
+        'outline': '#849495',
+        'outline-variant': '#3B494B',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Blinker"', 'sans-serif'],
+        'headline': ['"Blinker"', 'sans-serif'],
+        'title': ['"Blinker"', 'sans-serif'],
+        'body': ['"Ubuntu"', 'sans-serif'],
+        'label': ['"Blinker"', 'sans-serif'],
+        'mono': ['"Lekton"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '52px', letterSpacing: '1px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '0.5px', fontWeight: '800' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '0.25px', fontWeight: '700' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'mono-md': ['16px', { lineHeight: '22px', letterSpacing: '0.25px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Blinker:wght@600;700;800&amp;family=Lekton:wght@700&amp;family=Ubuntu:wght@400;500;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    html, body {
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      touch-action: manipulation;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    #game-canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+
+  <!-- Root Container (uses min-h-screen per layout rules) -->
+  <div id="app-root" class="relative w-full min-h-screen overflow-hidden bg-surface-container-lowest">
+
+    <!-- 3D WebGL Canvas Layer -->
+    <div id="canvas-wrap" class="absolute inset-0 z-0">
+      <canvas id="game-canvas"></canvas>
+    </div>
+
+    <!-- Top Gameplay HUD (visible during gameplay) -->
+    <header id="hud-top" class="hidden absolute top-0 left-0 right-0 z-20 p-gutter-md flex items-center justify-between gap-gutter-sm pointer-events-none">
+      <div class="flex items-center gap-gutter-sm pointer-events-auto">
+        <div class="px-gutter-md py-gutter-xs rounded-md bg-surface-container/90 border border-outline-variant flex items-center gap-gutter-sm">
+          <span id="hud-level-num" class="font-mono text-mono-md text-primary tabular-nums" data-design-text-token="mono-md">LVL 01</span>
+          <span id="hud-tier-badge" class="px-gutter-sm py-gutter-xs rounded-full bg-surface-container-high text-primary font-label text-label-sm uppercase tracking-wider" data-design-text-token="label-sm">BEGINNER</span>
+        </div>
+        <div class="hidden sm:flex px-gutter-md py-gutter-xs rounded-md bg-surface-container/90 border border-outline-variant items-center gap-gutter-xs">
+          <span class="material-symbols-outlined text-warning text-title-md">monetization_on</span>
+          <span id="hud-coins" class="font-mono text-mono-md text-warning tabular-nums" data-design-text-token="mono-md">0</span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-gutter-sm pointer-events-auto">
+        <div class="px-gutter-md py-gutter-xs rounded-md bg-surface-container/90 border border-outline-variant flex items-center gap-gutter-xs">
+          <span class="material-symbols-outlined text-primary text-title-md">timer</span>
+          <span id="hud-timer" class="font-mono text-mono-md text-on-surface tabular-nums" data-design-text-token="mono-md">00.0s</span>
+        </div>
+        <button id="btn-hud-retry" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Restart level" class="inline-flex items-center justify-center w-10 h-10 rounded-md bg-surface-container-high border border-outline-variant text-on-surface transition-colors duration-state-change ease-state-change hover:bg-surface-bright active:scale-95">
+          <span class="material-symbols-outlined text-title-md">replay</span>
+        </button>
+        <button id="btn-hud-pause" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Pause game" class="inline-flex items-center justify-center w-10 h-10 rounded-md bg-surface-container-high border border-outline-variant text-on-surface transition-colors duration-state-change ease-state-change hover:bg-surface-bright active:scale-95">
+          <span class="material-symbols-outlined text-title-md">pause</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Checkpoint Toast -->
+    <div id="hud-toast" class="hidden absolute top-20 left-1/2 -translate-x-1/2 z-20 px-gutter-md py-gutter-xs rounded-full bg-success text-on-success font-label text-label-lg uppercase tracking-wider pointer-events-none">
+      Checkpoint Activated
+    </div>
+
+    <!-- On-Screen Touch / Arcade Controls -->
+    <div id="touch-controls" class="hidden absolute bottom-0 left-0 right-0 z-20 p-gutter-lg flex items-end justify-between pointer-events-none">
+      <!-- Left / Right D-Pad -->
+      <div class="flex items-center gap-gutter-sm pointer-events-auto">
+        <button id="ctrl-left" type="button" aria-label="Move left" class="w-16 h-16 rounded-full bg-surface-container-high/85 border border-outline-variant text-on-surface flex items-center justify-center active:bg-primary-container active:text-on-primary-container transition-colors">
+          <span class="material-symbols-outlined text-headline-md">arrow_back</span>
+        </button>
+        <button id="ctrl-right" type="button" aria-label="Move right" class="w-16 h-16 rounded-full bg-surface-container-high/85 border border-outline-variant text-on-surface flex items-center justify-center active:bg-primary-container active:text-on-primary-container transition-colors">
+          <span class="material-symbols-outlined text-headline-md">arrow_forward</span>
+        </button>
+      </div>
+      <!-- Slide & Jump Buttons -->
+      <div class="flex items-center gap-gutter-sm pointer-events-auto">
+        <button id="ctrl-slide" type="button" aria-label="Slide" class="w-14 h-14 rounded-full bg-surface-container-high/85 border border-outline-variant text-secondary flex items-center justify-center active:bg-secondary-container active:text-on-secondary-container transition-colors">
+          <span class="material-symbols-outlined text-title-md">south</span>
+        </button>
+        <button id="ctrl-jump" type="button" aria-label="Jump" class="w-20 h-20 rounded-full bg-primary-container/90 text-on-primary-container font-label text-label-lg uppercase flex flex-col items-center justify-center active:scale-95 transition-transform">
+          <span class="material-symbols-outlined text-headline-md">arrow_upward</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- MAIN MENU OVERLAY -->
+    <main id="screen-menu" class="relative z-30 min-h-screen flex flex-col justify-between p-gutter-lg sm:p-gutter-xl bg-surface-container-lowest/75">
+      <!-- Top Bar: Profile & Currencies -->
+      <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm px-gutter-md py-gutter-xs rounded-md bg-surface-container border border-outline-variant">
+          <span class="material-symbols-outlined text-primary text-title-md">sports_esports</span>
+          <div>
+            <p class="font-label text-label-sm text-on-surface-variant uppercase" data-design-text-token="label-sm">Runner Rank</p>
+            <p id="menu-xp" class="font-mono text-mono-md text-primary tabular-nums" data-design-text-token="mono-md">LVL 1 • 0 XP</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm">
+          <div class="px-gutter-md py-gutter-xs rounded-md bg-surface-container border border-outline-variant flex items-center gap-gutter-xs">
+            <span class="material-symbols-outlined text-warning text-title-md">monetization_on</span>
+            <span id="menu-coins" class="font-mono text-mono-md text-warning tabular-nums" data-design-text-token="mono-md">0</span>
+          </div>
+          <div class="px-gutter-md py-gutter-xs rounded-md bg-surface-container border border-outline-variant flex items-center gap-gutter-xs">
+            <span class="material-symbols-outlined text-tertiary text-title-md">star</span>
+            <span id="menu-stars" class="font-mono text-mono-md text-tertiary tabular-nums" data-design-text-token="mono-md">0 / 300</span>
+          </div>
+          <button id="btn-open-settings" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Open settings" class="inline-flex items-center justify-center w-10 h-10 rounded-md bg-surface-container-high border border-outline-variant text-on-surface hover:bg-surface-bright">
+            <span class="material-symbols-outlined text-title-md">settings</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Center Hero -->
+      <section class="my-auto py-gutter-xl flex flex-col items-center text-center gap-gutter-lg max-w-2xl mx-auto">
+        <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-surface-container-high border border-outline-variant text-secondary font-label text-label-sm uppercase tracking-widest">
+          <span data-design-text-token="label-sm">100 Sectors • Skill-Based 3D Arcade</span>
+        </span>
+
+        <h1 class="font-display text-display-lg-mobile sm:text-display-lg text-on-surface uppercase tracking-wider text-balance" data-design-text-token="display-lg">
+          IMPOSSIBLE CHALLENGE
+        </h1>
+
+        <p class="font-body text-body-md text-on-surface-variant max-w-prose text-pretty" data-design-text-token="body-md">
+          Dash, double-jump, and slide across glowing neon gauntlets. Dodge rotating blades, crumbling bridges, and molten lava to conquer all 100 sectors.
+        </p>
+
+        <div class="flex flex-wrap items-center justify-center gap-gutter-md w-full">
+          <button id="btn-play-now" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded bg-primary-container text-on-primary-container font-label text-label-lg uppercase tracking-wider transition-transform duration-state-change ease-state-change hover:brightness-110 active:scale-95">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">play_arrow</span>
+            <span id="btn-play-label" data-design-text-token="label-lg">Play Sector 01</span>
+          </button>
+
+          <button id="btn-open-levels" data-component-id="button-tertiary" data-component-type="button" data-component-variant="tertiary" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded bg-surface-container-high border border-outline-variant text-on-surface font-label text-label-lg uppercase tracking-wider transition-colors duration-state-change ease-state-change hover:bg-surface-bright active:scale-95">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">grid_view</span>
+            <span data-design-text-token="label-lg">100 Sectors</span>
+          </button>
+
+          <button id="btn-open-shop" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded bg-secondary-container text-on-secondary-container font-label text-label-lg uppercase tracking-wider transition-transform duration-state-change ease-state-change hover:brightness-110 active:scale-95">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">palette</span>
+            <span data-design-text-token="label-lg">Skins &amp; Trails</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Footer Controls Hint -->
+      <footer class="flex flex-wrap items-center justify-between gap-gutter-sm pt-gutter-md border-t border-outline-variant/50 text-on-surface-variant">
+        <p class="font-body text-body-sm" data-design-text-token="body-sm">
+          Desktop: Arrow Keys / WASD to Move • Space to Jump / Double Jump • Down / Shift to Slide
+        </p>
+        <p class="font-body text-body-sm" data-design-text-token="body-sm">
+          Mobile: On-Screen Touch Controls Enabled
+        </p>
+      </footer>
+    </main>
+
+    <!-- LEVEL SELECTION OVERLAY -->
+    <section id="screen-levels" class="hidden relative z-30 min-h-screen p-gutter-lg sm:p-gutter-xl bg-surface/95 flex flex-col gap-gutter-lg">
+      <header class="flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <button id="btn-levels-back" type="button" aria-label="Back to main menu" class="inline-flex items-center justify-center w-10 h-10 rounded-md bg-surface-container-high border border-outline-variant text-on-surface hover:bg-surface-bright">
+            <span class="material-symbols-outlined text-title-md">arrow_back</span>
+          </button>
+          <div>
+            <h2 class="font-headline text-headline-lg-mobile sm:text-headline-lg text-on-surface uppercase" data-design-text-token="headline-lg">Select Sector</h2>
+            <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">100 progressive courses across 6 difficulty tiers</p>
+          </div>
+        </div>
+        <div id="tier-tabs" class="flex flex-wrap items-center gap-gutter-xs"></div>
+      </header>
+
+      <div id="levels-grid" class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6 gap-gutter-sm overflow-y-auto max-h-[72vh] pr-gutter-xs"></div>
+    </section>
+
+    <!-- SHOP / SKINS OVERLAY -->
+    <section id="screen-shop" class="hidden relative z-30 min-h-screen p-gutter-lg sm:p-gutter-xl bg-surface/95 flex flex-col gap-gutter-lg">
+      <header class="flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <button id="btn-shop-back" type="button" aria-label="Back to main menu" class="inline-flex items-center justify-center w-10 h-10 rounded-md bg-surface-container-high border border-outline-variant text-on-surface hover:bg-surface-bright">
+            <span class="material-symbols-outlined text-title-md">arrow_back</span>
+          </button>
+          <div>
+            <h2 class="font-headline text-headline-lg-mobile sm:text-headline-lg text-on-surface uppercase" data-design-text-token="headline-lg">Runner Skins</h2>
+            <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Cosmetic upgrades earned with skill &amp; coins (zero pay-to-win)</p>
+          </div>
+        </div>
+        <div class="px-gutter-md py-gutter-xs rounded-md bg-surface-container border border-outline-variant flex items-center gap-gutter-xs">
+          <span class="material-symbols-outlined text-warning text-title-md">monetization_on</span>
+          <span id="shop-coins" class="font-mono text-mono-md text-warning tabular-nums" data-design-text-token="mono-md">0</span>
+        </div>
+      </header>
+
+      <div id="shop-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter-md max-w-5xl"></div>
+    </section>
+
+    <!-- SETTINGS OVERLAY -->
+    <section id="screen-settings" class="hidden relative z-30 min-h-screen p-gutter-lg sm:p-gutter-xl bg-surface/95 flex flex-col gap-gutter-lg">
+      <header class="flex items-center gap-gutter-md">
+        <button id="btn-settings-back" type="button" aria-label="Back to main menu" class="inline-flex items-center justify-center w-10 h-10 rounded-md bg-surface-container-high border border-outline-variant text-on-surface hover:bg-surface-bright">
+          <span class="material-symbols-outlined text-title-md">arrow_back</span>
+        </button>
+        <h2 class="font-headline text-headline-lg-mobile sm:text-headline-lg text-on-surface uppercase" data-design-text-token="headline-lg">Settings</h2>
+      </header>
+
+      <div class="max-w-lg flex flex-col gap-gutter-md">
+        <div class="p-gutter-md rounded-md bg-surface-container border border-outline-variant flex items-center justify-between">
+          <div>
+            <p class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Sound Effects</p>
+            <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Jump, coin, checkpoint, and victory audio</p>
+          </div>
+          <button id="toggle-sfx" type="button" class="px-gutter-md py-gutter-xs rounded bg-primary-container text-on-primary-container font-label text-label-lg uppercase">ON</button>
+        </div>
+
+        <div class="p-gutter-md rounded-md bg-surface-container border border-outline-variant flex items-center justify-between">
+          <div>
+            <p class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Arcade SynthPulse</p>
+            <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Procedural background rhythm</p>
+          </div>
+          <button id="toggle-music" type="button" class="px-gutter-md py-gutter-xs rounded bg-primary-container text-on-primary-container font-label text-label-lg uppercase">ON</button>
+        </div>
+
+        <div class="p-gutter-md rounded-md bg-surface-container border border-outline-variant flex items-center justify-between">
+          <div>
+            <p class="font-title text-title-md text-on-surface" data-design-text-token="title-md">On-Screen Touch Pad</p>
+            <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Show virtual D-pad and jump controls</p>
+          </div>
+          <button id="toggle-touch" type="button" class="px-gutter-md py-gutter-xs rounded bg-surface-container-high border border-outline-variant text-on-surface font-label text-label-lg uppercase">AUTO</button>
+        </div>
+
+        <div class="p-gutter-md rounded-md bg-surface-container border border-outline-variant flex items-center justify-between">
+          <div>
+            <p class="font-title text-title-md text-error" data-design-text-token="title-md">Reset Local Progress</p>
+            <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Clear saved stars, coins, and unlocked sectors</p>
+          </div>
+          <button id="btn-reset-save" type="button" class="px-gutter-md py-gutter-xs rounded bg-error-container text-on-error-container font-label text-label-lg uppercase">Reset</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAUSE / FAILED / COMPLETED MODAL -->
+    <div id="modal-backdrop" class="hidden fixed inset-0 z-40 bg-surface-dim/85 flex items-center justify-center p-gutter-md">
+      <div data-component-id="modal-standard" data-component-type="modal" data-component-variant="standard" role="dialog" aria-modal="true" class="w-full max-w-md rounded-lg bg-surface-container border border-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+        <header class="flex items-start justify-between gap-gutter-md">
+          <div>
+            <span id="modal-badge" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-surface-container-high text-primary font-label text-label-sm uppercase mb-gutter-xs">SECTOR 01</span>
+            <h2 id="modal-title" class="font-headline text-headline-md text-on-surface uppercase" data-design-text-token="headline-md">Game Paused</h2>
+          </div>
+        </header>
+
+        <p id="modal-desc" class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Take a breather or restart the sector.</p>
+
+        <div id="modal-stats" class="hidden grid grid-cols-3 gap-gutter-sm p-gutter-md rounded-md bg-surface-container-low border border-outline-variant text-center">
+          <div>
+            <p class="font-label text-label-sm text-on-surface-variant uppercase">Time</p>
+            <p id="stat-time" class="font-mono text-mono-md text-primary tabular-nums">00.0s</p>
+          </div>
+          <div>
+            <p class="font-label text-label-sm text-on-surface-variant uppercase">Coins</p>
+            <p id="stat-coins" class="font-mono text-mono-md text-warning tabular-nums">+0</p>
+          </div>
+          <div>
+            <p class="font-label text-label-sm text-on-surface-variant uppercase">Stars</p>
+            <p id="stat-stars" class="font-mono text-mono-md text-tertiary">★★★</p>
+          </div>
+        </div>
+
+        <footer id="modal-actions" class="flex flex-wrap items-center justify-end gap-gutter-sm pt-gutter-xs"></footer>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* =========================================================
+       * 1. SAFE STORAGE & PLAYER STATE
+       * ========================================================= */
+      const STORAGE_KEY = 'impossible_challenge_save_v1';
+      const defaultSave = {
+        unlockedLevel: 1,
+        coins: 50,
+        xp: 0,
+        stars: {},
+        bestTimes: {},
+        unlockedSkins: ['cyan'],
+        activeSkin: 'cyan',
+        sfx: true,
+        music: true,
+        touchMode: 'auto' // 'auto' | 'on' | 'off'
+      };
+
+      function loadSave() {
+        try {
+          const raw = window.localStorage.getItem(STORAGE_KEY);
+          if (!raw) return Object.assign({}, defaultSave);
+          return Object.assign({}, defaultSave, JSON.parse(raw));
+        } catch (e) {
+          return Object.assign({}, defaultSave);
+        }
+      }
+
+      function writeSave(data) {
+        try {
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+        } catch (e) {}
+      }
+
+      let save = loadSave();
+
+      const SKINS = [
+        { id: 'cyan', name: 'Cyber Cyan', color: 0x00F0FF, emissive: 0x00848D, price: 0, desc: 'Standard neon runner suit.' },
+        { id: 'magenta', name: 'Hot Magenta', color: 0xFF2A85, emissive: 0x8F0045, price: 40, desc: 'High-voltage pink overdrive.' },
+        { id: 'purple', name: 'Ultraviolet', color: 0x9D4EDD, emissive: 0x4C007D, price: 80, desc: 'Deep void plasma armor.' },
+        { id: 'gold', name: 'Solar Gold', color: 0xFFD600, emissive: 0x806B00, price: 150, desc: 'Championship arcade finish.' },
+        { id: 'emerald', name: 'Matrix Pulse', color: 0x00E676, emissive: 0x005C2E, price: 220, desc: 'Hyper-grid emerald core.' },
+        { id: 'white', name: 'Phantom Core', color: 0xE1E1F2, emissive: 0x5C5D6B, price: 320, desc: 'Pure prism runner.' }
+      ];
+
+      /* =========================================================
+       * 2. PROCEDURAL WEB AUDIO ENGINE (NO EXTERNAL ASSETS)
+       * ========================================================= */
+      let audioCtx = null;
+      let musicInterval = null;
+
+      function ensureAudio() {
+        if (!audioCtx && (window.AudioContext || window.webkitAudioContext)) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          audioCtx = new AC();
+        }
+        if (audioCtx && audioCtx.state === 'suspended') {
+          audioCtx.resume().catch(function () {});
+        }
+      }
+
+      function playTone(freq, duration, type, vol, slideTo) {
+        if (!save.sfx) return;
+        ensureAudio();
+        if (!audioCtx) return;
+        try {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = type || 'sine';
+          osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+          if (slideTo) {
+            osc.frequency.exponentialRampToValueAtTime(slideTo, audioCtx.currentTime + duration);
+          }
+          gain.gain.setValueAtTime(vol || 0.12, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start();
+          osc.stop(audioCtx.currentTime + duration);
+        } catch (e) {}
+      }
+
+      const SFX = {
+        jump: function () { playTone(280, 0.14, 'triangle', 0.14, 580); },
+        doubleJump: function () { playTone(440, 0.16, 'sine', 0.14, 880); },
+        coin: function () { playTone(880, 0.08, 'sine', 0.1, 1320); },
+        checkpoint: function () {
+          playTone(523.25, 0.12, 'triangle', 0.12);
+          setTimeout(function () { playTone(659.25, 0.18, 'triangle', 0.12); }, 90);
+        },
+        death: function () { playTone(200, 0.28, 'sawtooth', 0.14, 55); },
+        win: function () {
+          [523.25, 659.25, 783.99, 1046.5].forEach(function (f, i) {
+            setTimeout(function () { playTone(f, 0.18, 'triangle', 0.12); }, i * 80);
+          });
+        },
+        click: function () { playTone(600, 0.05, 'sine', 0.06, 750); }
+      };
+
+      function startMusic() {
+        stopMusic();
+        if (!save.music) return;
+        const notes = [110, 110, 130.81, 146.83, 110, 164.81, 146.83, 130.81];
+        let step = 0;
+        musicInterval = setInterval(function () {
+          if (!save.music || gameState !== 'playing') return;
+          ensureAudio();
+          if (!audioCtx) return;
+          try {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'sawtooth';
+            osc.frequency.setValueAtTime(notes[step % notes.length], audioCtx.currentTime);
+            gain.gain.setValueAtTime(0.035, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.18);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start();
+            osc.stop(audioCtx.currentTime + 0.19);
+            step++;
+          } catch (e) {}
+        }, 210);
+      }
+
+      function stopMusic() {
+        if (musicInterval) {
+          clearInterval(musicInterval);
+          musicInterval = null;
+        }
+      }
+
+      /* =========================================================
+       * 3. 100-LEVEL DETERMINISTIC GENERATOR
+       * ========================================================= */
+      const TIERS = [
+        { name: 'BEGINNER', min: 1, max: 15, color: 'text-primary' },
+        { name: 'EASY', min: 16, max: 30, color: 'text-success' },
+        { name: 'MEDIUM', min: 31, max: 50, color: 'text-warning' },
+        { name: 'HARD', min: 51, max: 70, color: 'text-secondary' },
+        { name: 'EXPERT', min: 71, max: 85, color: 'text-tertiary' },
+        { name: 'IMPOSSIBLE', min: 86, max: 100, color: 'text-error' }
+      ];
+
+      function getTier(lvl) {
+        for (let i = 0; i < TIERS.length; i++) {
+          if (lvl >= TIERS[i].min && lvl <= TIERS[i].max) return TIERS[i];
+        }
+        return TIERS[0];
+      }
+
+      function seededRand(seed) {
+        let s = seed * 9301 + 49297;
+        return function () {
+          s = (s * 9301 + 49297) % 233280;
+          return s / 233280;
+        };
+      }
+
+      function buildLevelData(lvl) {
+        const rand = seededRand(lvl * 137);
+        const tier = getTier(lvl);
+        const isBoss = (lvl % 20 === 0);
+        const segmentCount = Math.min(26, 7 + Math.floor(lvl * 0.2) + (isBoss ? 4 : 0));
+        const platforms = [];
+        const hazards = [];
+        const coins = [];
+        const checkpoints = [];
+
+        // Start platform
+        platforms.push({ x: 0, y: 0, w: 7, h: 1, d: 4.5, type: 'solid', color: 0x00F0FF });
+        let cursorX = 5.5;
+        let cursorY = 0;
+
+        for (let i = 0; i < segmentCount; i++) {
+          const gap = 2.0 + rand() * Math.min(3.4, 1.3 + lvl * 0.025);
+          const dy = (rand() - 0.42) * Math.min(2.8, 1.0 + lvl * 0.02);
+          cursorX += gap;
+          cursorY = Math.max(-2, Math.min(6, cursorY + dy));
+
+          const w = Math.max(2.6, 5.2 - lvl * 0.022 + rand() * 1.8);
+          let pType = 'solid';
+          let pColor = 0x00F0FF;
+
+          if (lvl >= 10 && rand() < 0.24) {
+            pType = 'moving';
+            pColor = 0x9D4EDD;
+          } else if (lvl >= 25 && rand() < 0.2) {
+            pType = 'falling';
+            pColor = 0xFFD600;
+          }
+
+          platforms.push({
+            x: cursorX + w / 2,
+            y: cursorY,
+            w: w,
+            h: 0.9,
+            d: 4.0,
+            type: pType,
+            color: pColor,
+            moveAxis: rand() > 0.5 ? 'y' : 'x',
+            moveAmp: 1.2 + rand() * 1.4,
+            moveSpeed: 1.4 + rand() * (0.8 + lvl * 0.015),
+            phase: rand() * Math.PI * 2
+          });
+
+          // Coin above platform
+          if (rand() < 0.72) {
+            coins.push({ x: cursorX + w / 2, y: cursorY + 1.6 + rand() * 0.8, collected: false });
+          }
+
+          // Checkpoints mid-level
+          if (i === Math.floor(segmentCount / 2)) {
+            checkpoints.push({ x: cursorX + w / 2, y: cursorY + 0.5, activated: false });
+          }
+
+          // Hazards scaled by level
+          if (lvl >= 6 && pType === 'solid' && w > 3.2 && rand() < Math.min(0.65, 0.18 + lvl * 0.006)) {
+            const hRoll = rand();
+            if (lvl >= 31 && hRoll < 0.35) {
+              hazards.push({ type: 'rotator', x: cursorX + w / 2, y: cursorY + 1.5, speed: 1.8 + lvl * 0.025, len: 2.2 });
+            } else if (lvl >= 51 && hRoll < 0.6) {
+              hazards.push({ type: 'wall', x: cursorX + w / 2, y: cursorY + 1.4, baseY: cursorY + 1.4, speed: 2.2 + lvl * 0.02, phase: rand() * 6 });
+            } else {
+              hazards.push({ type: 'spike', x: cursorX + w / 2, y: cursorY + 0.65 });
+            }
+          }
+
+          cursorX += w;
+        }
+
+        // Finish platform & portal
+        cursorX += 2.6;
+        platforms.push({ x: cursorX + 3, y: cursorY, w: 6, h: 1, d: 4.5, type: 'finish', color: 0x00E676 });
+        const finishPortal = { x: cursorX + 3.5, y: cursorY + 1.7 };
+
+        return {
+          level: lvl,
+          tier: tier,
+          isBoss: isBoss,
+          platforms: platforms,
+          hazards: hazards,
+          coins: coins,
+          checkpoints: checkpoints,
+          finish: finishPortal,
+          parTime: Math.round(segmentCount * 1.45)
+        };
+      }
+
+      /* =========================================================
+       * 4. THREE.JS 3D SCENE & GAMEPLAY LOOP
+       * ========================================================= */
+      const canvas = document.getElementById('game-canvas');
+      const renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, powerPreference: 'high-performance' });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.setSize(window.innerWidth, window.innerHeight);
+
+      const scene = new THREE.Scene();
+      scene.background = new THREE.Color(0x0C0E19);
+      scene.fog = new THREE.FogExp2(0x0C0E19, 0.026);
+
+      const camera = new THREE.PerspectiveCamera(58, window.innerWidth / window.innerHeight, 0.1, 140);
+      camera.position.set(0, 4.5, 11);
+
+      // Lighting
+      const ambient = new THREE.AmbientLight(0x8899CC, 0.85);
+      scene.add(ambient);
+      const dirLight = new THREE.DirectionalLight(0x00F0FF, 1.1);
+      dirLight.position.set(8, 16, 10);
+      scene.add(dirLight);
+      const pinkLight = new THREE.PointLight(0xFF2A85, 1.2, 40);
+      pinkLight.position.set(-5, 6, 4);
+      scene.add(pinkLight);
+
+      // Background neon grid + starfield
+      const gridHelper = new THREE.GridHelper(220, 90, 0x9D4EDD, 0x1D1F2B);
+      gridHelper.position.y = -4.2;
+      scene.add(gridHelper);
+
+      // Lava floor plane
+      const lavaGeo = new THREE.PlaneGeometry(300, 30);
+      const lavaMat = new THREE.MeshBasicMaterial({ color: 0xE30071, transparent: true, opacity: 0.38 });
+      const lavaMesh = new THREE.Mesh(lavaGeo, lavaMat);
+      lavaMesh.rotation.x = -Math.PI / 2;
+      lavaMesh.position.y = -4.0;
+      scene.add(lavaMesh);
+
+      // Level container group
+      const levelGroup = new THREE.Group();
+      scene.add(levelGroup);
+
+      // Player 3D mesh
+      const playerGroup = new THREE.Group();
+      const bodyGeo = new THREE.BoxGeometry(0.72, 1.05, 0.72);
+      const bodyMat = new THREE.MeshStandardMaterial({ color: 0x00F0FF, emissive: 0x00848D, roughness: 0.25, metalness: 0.6 });
+      const playerBody = new THREE.Mesh(bodyGeo, bodyMat);
+      playerGroup.add(playerBody);
+
+      const visorGeo = new THREE.BoxGeometry(0.42, 0.22, 0.76);
+      const visorMat = new THREE.MeshBasicMaterial({ color: 0xFFFFFF });
+      const visorMesh = new THREE.Mesh(visorGeo, visorMat);
+      visorMesh.position.set(0.18, 0.22, 0);
+      playerGroup.add(visorMesh);
+      scene.add(playerGroup);
+
+      // Particle pool for jump/coin bursts
+      const particles = [];
+      const partGeo = new THREE.BoxGeometry(0.18, 0.18, 0.18);
+      function spawnParticles(x, y, z, colorHex, count) {
+        for (let i = 0; i < (count || 8); i++) {
+          const mat = new THREE.MeshBasicMaterial({ color: colorHex, transparent: true, opacity: 1 });
+          const mesh = new THREE.Mesh(partGeo, mat);
+          mesh.position.set(x, y, z);
+          scene.add(mesh);
+          particles.push({
+            mesh: mesh,
+            vx: (Math.random() - 0.5) * 6,
+            vy: Math.random() * 5 + 1,
+            vz: (Math.random() - 0.5) * 4,
+            life: 0.5
+          });
+        }
+      }
+
+      // Game runtime state
+      let gameState = 'menu'; // 'menu' | 'playing' | 'paused' | 'failed' | 'won'
+      let currentLevelNum = 1;
+      let levelData = null;
+      let levelMeshes = { platforms: [], hazards: [], coins: [], checkpoints: [], portal: null };
+
+      const player = {
+        x: 0, y: 1.5, vx: 0, vy: 0,
+        jumpsLeft: 2, grounded: false, sliding: false,
+        spawnX: 0, spawnY: 1.6,
+        runCoins: 0, elapsed: 0
+      };
+
+      const keys = { left: false, right: false, jump: false, slide: false };
+
+      function applyPlayerSkin() {
+        const skin = SKINS.find(function (s) { return s.id === save.activeSkin; }) || SKINS[0];
+        bodyMat.color.setHex(skin.color);
+        bodyMat.emissive.setHex(skin.emissive);
+      }
+
+      function clearLevelMeshes() {
+        while (levelGroup.children.length > 0) {
+          levelGroup.remove(levelGroup.children[0]);
+        }
+        levelMeshes = { platforms: [], hazards: [], coins: [], checkpoints: [], portal: null };
+      }
+
+      function loadLevel(lvlNum) {
+        currentLevelNum = lvlNum;
+        levelData = buildLevelData(lvlNum);
+        clearLevelMeshes();
+        applyPlayerSkin();
+
+        player.x = 0;
+        player.y = 1.6;
+        player.vx = 0;
+        player.vy = 0;
+        player.jumpsLeft = 2;
+        player.grounded = false;
+        player.sliding = false;
+        player.spawnX = 0;
+        player.spawnY = 1.6;
+        player.runCoins = 0;
+        player.elapsed = 0;
+
+        // Build platform meshes
+        levelData.platforms.forEach(function (p) {
+          const geo = new THREE.BoxGeometry(p.w, p.h, p.d);
+          const mat = new THREE.MeshStandardMaterial({
+            color: 0x1D1F2B,
+            emissive: p.color,
+            emissiveIntensity: 0.28,
+            roughness: 0.3,
+            metalness: 0.7
+          });
+          const mesh = new THREE.Mesh(geo, mat);
+          mesh.position.set(p.x, p.y, 0);
+
+          // Neon edge trim
+          const edgeGeo = new THREE.EdgesGeometry(geo);
+          const edgeMat = new THREE.LineBasicMaterial({ color: p.color });
+          mesh.add(new THREE.LineSegments(edgeGeo, edgeMat));
+
+          levelGroup.add(mesh);
+          levelMeshes.platforms.push({
+            data: p,
+            mesh: mesh,
+            origX: p.x,
+            origY: p.y,
+            fallTimer: -1,
+            dropped: false
+          });
+        });
+
+        // Build hazard meshes
+        levelData.hazards.forEach(function (h) {
+          let mesh;
+          if (h.type === 'spike') {
+            const geo = new THREE.ConeGeometry(0.45, 0.95, 4);
+            const mat = new THREE.MeshStandardMaterial({ color: 0xFF2A85, emissive: 0xE30071, emissiveIntensity: 0.6 });
+            mesh = new THREE.Mesh(geo, mat);
+            mesh.position.set(h.x, h.y + 0.25, 0);
+          } else if (h.type === 'rotator') {
+            const geo = new THREE.BoxGeometry(h.len, 0.28, 0.45);
+            const mat = new THREE.MeshStandardMaterial({ color: 0xFF2A85, emissive: 0xE30071, emissiveIntensity: 0.8 });
+            mesh = new THREE.Mesh(geo, mat);
+            mesh.position.set(h.x, h.y, 0);
+          } else {
+            const geo = new THREE.BoxGeometry(0.7, 1.8, 3.4);
+            const mat = new THREE.MeshStandardMaterial({ color: 0x9D4EDD, emissive: 0x6A0BAA, emissiveIntensity: 0.7 });
+            mesh = new THREE.Mesh(geo, mat);
+            mesh.position.set(h.x, h.y, 0);
+          }
+          levelGroup.add(mesh);
+          levelMeshes.hazards.push({ data: h, mesh: mesh });
+        });
+
+        // Build coins
+        const coinGeo = new THREE.CylinderGeometry(0.35, 0.35, 0.14, 14);
+        const coinMat = new THREE.MeshStandardMaterial({ color: 0xFFD600, emissive: 0x997A00, emissiveIntensity: 0.7, metalness: 0.8 });
+        levelData.coins.forEach(function (c) {
+          const mesh = new THREE.Mesh(coinGeo, coinMat);
+          mesh.rotation.x = Math.PI / 2;
+          mesh.position.set(c.x, c.y, 0);
+          levelGroup.add(mesh);
+          levelMeshes.coins.push({ data: c, mesh: mesh });
+        });
+
+        // Build checkpoints
+        levelData.checkpoints.forEach(function (cp) {
+          const geo = new THREE.BoxGeometry(0.3, 2.2, 0.3);
+          const mat = new THREE.MeshStandardMaterial({ color: 0x00F0FF, emissive: 0x00848D, emissiveIntensity: 0.6 });
+          const mesh = new THREE.Mesh(geo, mat);
+          mesh.position.set(cp.x, cp.y + 1.1, -1.3);
+          levelGroup.add(mesh);
+          levelMeshes.checkpoints.push({ data: cp, mesh: mesh });
+        });
+
+        // Finish portal
+        const portalGeo = new THREE.TorusGeometry(1.3, 0.18, 12, 32);
+        const portalMat = new THREE.MeshStandardMaterial({ color: 0x00E676, emissive: 0x00E676, emissiveIntensity: 0.9 });
+        const portalMesh = new THREE.Mesh(portalGeo, portalMat);
+        portalMesh.position.set(levelData.finish.x, levelData.finish.y, 0);
+        levelGroup.add(portalMesh);
+        levelMeshes.portal = portalMesh;
+
+        updateHUD();
+      }
+
+      function triggerJump() {
+        if (gameState !== 'playing') return;
+        if (player.jumpsLeft > 0) {
+          const isDouble = !player.grounded && player.jumpsLeft === 1;
+          player.vy = isDouble ? 11.4 : 12.2;
+          player.grounded = false;
+          player.jumpsLeft--;
+          if (isDouble) {
+            SFX.doubleJump();
+            spawnParticles(player.x, player.y - 0.4, 0, 0x9D4EDD, 8);
+          } else {
+            SFX.jump();
+            spawnParticles(player.x, player.y - 0.5, 0, 0x00F0FF, 6);
+          }
+        }
+      }
+
+      function updatePhysics(dt, timeSec) {
+        if (!levelData) return;
+
+        // Horizontal movement
+        const moveDir = (keys.right ? 1 : 0) - (keys.left ? 1 : 0);
+        const targetVx = moveDir * 9.2;
+        player.vx += (targetVx - player.vx) * Math.min(1, dt * 14);
+        player.x += player.vx * dt;
+
+        // Slide scale
+        player.sliding = keys.slide;
+        playerGroup.scale.y = player.sliding ? 0.55 : 1.0;
+
+        // Gravity
+        player.vy -= (player.sliding ? 42 : 28) * dt;
+        player.y += player.vy * dt;
+
+        // Update moving & falling platforms
+        levelMeshes.platforms.forEach(function (pm) {
+          const p = pm.data;
+          if (p.type === 'moving') {
+            const offset = Math.sin(timeSec * p.moveSpeed + p.phase) * p.moveAmp;
+            if (p.moveAxis === 'x') pm.mesh.position.x = pm.origX + offset;
+            else pm.mesh.position.y = pm.origY + offset;
+          } else if (p.type === 'falling') {
+            if (pm.fallTimer > 0) {
+              pm.fallTimer -= dt;
+              pm.mesh.position.x = pm.origX + (Math.random() - 0.5) * 0.12;
+              if (pm.fallTimer <= 0) pm.dropped = true;
+            }
+            if (pm.dropped) {
+              pm.mesh.position.y -= 10 * dt;
+            }
+          }
+        });
+
+        // Platform collisions (top landing)
+        player.grounded = false;
+        const halfH = player.sliding ? 0.28 : 0.52;
+        const halfW = 0.34;
+
+        for (let i = 0; i < levelMeshes.platforms.length; i++) {
+          const pm = levelMeshes.platforms[i];
+          if (pm.dropped && pm.mesh.position.y < -6) continue;
+          const px = pm.mesh.position.x;
+          const py = pm.mesh.position.y;
+          const pw = pm.data.w / 2;
+          const ph = pm.data.h / 2;
+
+          if (player.x + halfW > px - pw && player.x - halfW < px + pw) {
+            const platTop = py + ph;
+            if (player.vy <= 0 && player.y - halfH <= platTop + 0.15 && player.y - halfH >= platTop - 0.55) {
+              player.y = platTop + halfH;
+              player.vy = 0;
+              player.grounded = true;
+              player.jumpsLeft = 2;
+              if (pm.data.type === 'falling' && pm.fallTimer < 0 && !pm.dropped) {
+                pm.fallTimer = 0.45;
+              }
+            }
+          }
+        }
+
+        // Hazards update & collision
+        for (let i = 0; i < levelMeshes.hazards.length; i++) {
+          const hm = levelMeshes.hazards[i];
+          const h = hm.data;
+          if (h.type === 'rotator') {
+            hm.mesh.rotation.z = timeSec * h.speed;
+          } else if (h.type === 'wall') {
+            hm.mesh.position.y = h.baseY + Math.sin(timeSec * h.speed + h.phase) * 1.4;
+          }
+
+          const dx = Math.abs(player.x - hm.mesh.position.x);
+          const dy = Math.abs(player.y - hm.mesh.position.y);
+          const hitX = h.type === 'rotator' ? 0.65 : 0.52;
+          const hitY = h.type === 'wall' ? (player.sliding ? 0.65 : 1.0) : 0.65;
+          if (dx < hitX && dy < hitY) {
+            onPlayerFail();
+            return;
+          }
+        }
+
+        // Coins
+        for (let i = 0; i < levelMeshes.coins.length; i++) {
+          const cm = levelMeshes.coins[i];
+          if (cm.data.collected) continue;
+          cm.mesh.rotation.z = timeSec * 3.5;
+          if (Math.hypot(player.x - cm.data.x, player.y - cm.data.y) < 1.05) {
+            cm.data.collected = true;
+            cm.mesh.visible = false;
+            player.runCoins++;
+            SFX.coin();
+            spawnParticles(cm.data.x, cm.data.y, 0, 0xFFD600, 10);
+            updateHUD();
+          }
+        }
+
+        // Checkpoints
+        for (let i = 0; i < levelMeshes.checkpoints.length; i++) {
+          const cpm = levelMeshes.checkpoints[i];
+          if (!cpm.data.activated && Math.abs(player.x - cpm.data.x) < 1.0) {
+            cpm.data.activated = true;
+            cpm.mesh.material.color.setHex(0x00E676);
+            cpm.mesh.material.emissive.setHex(0x00E676);
+            player.spawnX = cpm.data.x;
+            player.spawnY = cpm.data.y + 1.2;
+            SFX.checkpoint();
+            showToast('Checkpoint Activated');
+          }
+        }
+
+        // Finish portal
+        if (levelMeshes.portal) {
+          levelMeshes.portal.rotation.z = timeSec * 2.2;
+          if (Math.hypot(player.x - levelData.finish.x, player.y - levelData.finish.y) < 1.55) {
+            onPlayerWin();
+            return;
+          }
+        }
+
+        // Lava / fall check
+        if (player.y < -3.6) {
+          onPlayerFail();
+          return;
+        }
+
+        // Player visual tilt & camera follow
+        playerGroup.position.set(player.x, player.y, 0);
+        playerBody.rotation.z = -player.vx * 0.03;
+        camera.position.x += (player.x + 2.4 - camera.position.x) * Math.min(1, dt * 6);
+        camera.position.y += (Math.max(2.2, player.y + 2.0) - camera.position.y) * Math.min(1, dt * 4);
+        camera.lookAt(camera.position.x, camera.position.y - 1.2, 0);
+        gridHelper.position.x = camera.position.x;
+        lavaMesh.position.x = camera.position.x;
+      }
+
+      function onPlayerFail() {
+        SFX.death();
+        spawnParticles(player.x, player.y, 0, 0xFF2A85, 16);
+        gameState = 'failed';
+        openModal({
+          badge: 'SECTOR ' + String(currentLevelNum).padStart(2, '0'),
+          title: 'Sector Failed',
+          desc: 'You hit a hazard or fell into the neon lava. Retry from your last checkpoint or restart the sector.',
+          showStats: false,
+          actions: [
+            { label: 'Menu', variant: 'tertiary', onClick: returnToMenu },
+            { label: 'Respawn', variant: 'primary', onClick: respawnAtCheckpoint }
+          ]
+        });
+      }
+
+      function respawnAtCheckpoint() {
+        closeModal();
+        player.x = player.spawnX;
+        player.y = player.spawnY;
+        player.vx = 0;
+        player.vy = 0;
+        player.jumpsLeft = 2;
+        // Restore falling platforms
+        levelMeshes.platforms.forEach(function (pm) {
+          if (pm.data.type === 'falling') {
+            pm.mesh.position.set(pm.origX, pm.origY, 0);
+            pm.fallTimer = -1;
+            pm.dropped = false;
+          }
+        });
+        gameState = 'playing';
+      }
+
+      function onPlayerWin() {
+        SFX.win();
+        gameState = 'won';
+        const timeRounded = Math.round(player.elapsed * 10) / 10;
+        let starsEarned = 1;
+        if (player.elapsed <= levelData.parTime * 1.35) starsEarned = 2;
+        if (player.elapsed <= levelData.parTime && player.runCoins >= Math.floor(levelData.coins.length * 0.5)) starsEarned = 3;
+
+        const coinReward = 15 + player.runCoins * 5 + starsEarned * 5;
+        save.coins += coinReward;
+        save.xp += 40 + starsEarned * 20;
+        save.stars[currentLevelNum] = Math.max(save.stars[currentLevelNum] || 0, starsEarned);
+        if (!save.bestTimes[currentLevelNum] || timeRounded < save.bestTimes[currentLevelNum]) {
+          save.bestTimes[currentLevelNum] = timeRounded;
+        }
+        if (currentLevelNum >= save.unlockedLevel && currentLevelNum < 100) {
+          save.unlockedLevel = currentLevelNum + 1;
+        }
+        writeSave(save);
+
+        openModal({
+          badge: levelData.tier.name + ' • CLEARED',
+          title: 'Sector ' + String(currentLevelNum).padStart(2, '0') + ' Complete',
+          desc: 'Personal best and rewards saved to your runner profile.',
+          showStats: true,
+          time: timeRounded.toFixed(1) + 's',
+          coins: '+' + coinReward,
+          stars: '★'.repeat(starsEarned) + '☆'.repeat(3 - starsEarned),
+          actions: [
+            { label: 'Menu', variant: 'tertiary', onClick: returnToMenu },
+            { label: 'Replay', variant: 'tertiary', onClick: function () { startLevel(currentLevelNum); } },
+            currentLevelNum < 100
+              ? { label: 'Next Sector', variant: 'primary', onClick: function () { startLevel(currentLevelNum + 1); } }
+              : { label: '100 Sectors', variant: 'primary', onClick: openLevelSelect }
+          ]
+        });
+      }
+
+      let lastTime = performance.now();
+      function animate(now) {
+        requestAnimationFrame(animate);
+        const dt = Math.min(0.05, (now - lastTime) / 1000);
+        lastTime = now;
+        const timeSec = now / 1000;
+
+        if (gameState === 'playing') {
+          player.elapsed += dt;
+          updatePhysics(dt, timeSec);
+          document.getElementById('hud-timer').textContent = player.elapsed.toFixed(1) + 's';
+        } else if (gameState === 'menu') {
+          camera.position.x = Math.sin(timeSec * 0.25) * 4;
+          camera.position.y = 4.0 + Math.sin(timeSec * 0.4) * 0.4;
+          camera.lookAt(0, 0.5, 0);
+        }
+
+        // Update particles
+        for (let i = particles.length - 1; i >= 0; i--) {
+          const pt = particles[i];
+          pt.life -= dt;
+          pt.mesh.position.x += pt.vx * dt;
+          pt.mesh.position.y += pt.vy * dt;
+          pt.mesh.position.z += pt.vz * dt;
+          pt.vy -= 12 * dt;
+          pt.mesh.material.opacity = Math.max(0, pt.life * 2);
+          if (pt.life <= 0) {
+            scene.remove(pt.mesh);
+            particles.splice(i, 1);
+          }
+        }
+
+        renderer.render(scene, camera);
+      }
+      requestAnimationFrame(animate);
+
+      window.addEventListener('resize', function () {
+        camera.aspect = window.innerWidth / window.innerHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(window.innerWidth, window.innerHeight);
+      });
+
+      /* =========================================================
+       * 5. UI NAVIGATION, MODALS & CONTROLS
+       * ========================================================= */
+      const elMenu = document.getElementById('screen-menu');
+      const elLevels = document.getElementById('screen-levels');
+      const elShop = document.getElementById('screen-shop');
+      const elSettings = document.getElementById('screen-settings');
+      const elHudTop = document.getElementById('hud-top');
+      const elTouch = document.getElementById('touch-controls');
+      const elModal = document.getElementById('modal-backdrop');
+
+      function hideAllScreens() {
+        elMenu.classList.add('hidden');
+        elLevels.classList.add('hidden');
+        elShop.classList.add('hidden');
+        elSettings.classList.add('hidden');
+        elHudTop.classList.add('hidden');
+        elTouch.classList.add('hidden');
+      }
+
+      function updateMenuStats() {
+        const totalStars = Object.values(save.stars).reduce(function (a, b) { return a + b; }, 0);
+        const rank = 1 + Math.floor(save.xp / 200);
+        document.getElementById('menu-xp').textContent = 'LVL ' + rank + ' • ' + save.xp + ' XP';
+        document.getElementById('menu-coins').textContent = save.coins;
+        document.getElementById('menu-stars').textContent = totalStars + ' / 300';
+        document.getElementById('btn-play-label').textContent = 'Play Sector ' + String(save.unlockedLevel).padStart(2, '0');
+      }
+
+      function updateHUD() {
+        if (!levelData) return;
+        document.getElementById('hud-level-num').textContent = 'LVL ' + String(currentLevelNum).padStart(2, '0');
+        document.getElementById('hud-tier-badge').textContent = levelData.tier.name + (levelData.isBoss ? ' BOSS' : '');
+        document.getElementById('hud-coins').textContent = player.runCoins;
+      }
+
+      function shouldShowTouch() {
+        if (save.touchMode === 'on') return true;
+        if (save.touchMode === 'off') return false;
+        return ('ontouchstart' in window) || window.innerWidth < 900;
+      }
+
+      function startLevel(lvlNum) {
+        SFX.click();
+        closeModal();
+        hideAllScreens();
+        elHudTop.classList.remove('hidden');
+        if (shouldShowTouch()) elTouch.classList.remove('hidden');
+        loadLevel(lvlNum);
+        gameState = 'playing';
+        startMusic();
+      }
+
+      function returnToMenu() {
+        SFX.click();
+        closeModal();
+        stopMusic();
+        gameState = 'menu';
+        clearLevelMeshes();
+        hideAllScreens();
+        elMenu.classList.remove('hidden');
+        updateMenuStats();
+      }
+
+      function showToast(msg) {
+        const toast = document.getElementById('hud-toast');
+        toast.textContent = msg;
+        toast.classList.remove('hidden');
+        setTimeout(function () { toast.classList.add('hidden'); }, 1500);
+      }
+
+      function openModal(opts) {
+        document.getElementById('modal-badge').textContent = opts.badge;
+        document.getElementById('modal-title').textContent = opts.title;
+        document.getElementById('modal-desc').textContent = opts.desc;
+        const statsEl = document.getElementById('modal-stats');
+        if (opts.showStats) {
+          statsEl.classList.remove('hidden');
+          document.getElementById('stat-time').textContent = opts.time;
+          document.getElementById('stat-coins').textContent = opts.coins;
+          document.getElementById('stat-stars').textContent = opts.stars;
+        } else {
+          statsEl.classList.add('hidden');
+        }
+        const actionsEl = document.getElementById('modal-actions');
+        actionsEl.innerHTML = '';
+        opts.actions.forEach(function (act) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = act.variant === 'primary'
+            ? 'px-gutter-lg py-gutter-sm rounded bg-primary-container text-on-primary-container font-label text-label-lg uppercase tracking-wider hover:brightness-110'
+            : 'px-gutter-md py-gutter-sm rounded bg-surface-container-high border border-outline-variant text-on-surface font-label text-label-lg uppercase tracking-wider hover:bg-surface-bright';
+          btn.textContent = act.label;
+          btn.addEventListener('click', act.onClick);
+          actionsEl.appendChild(btn);
+        });
+        elModal.classList.remove('hidden');
+      }
+
+      function closeModal() {
+        elModal.classList.add('hidden');
+      }
+
+      /* Level Select Screen */
+      let activeTierFilter = 'ALL';
+      function openLevelSelect() {
+        SFX.click();
+        closeModal();
+        stopMusic();
+        gameState = 'menu';
+        hideAllScreens();
+        elLevels.classList.remove('hidden');
+        renderTierTabs();
+        renderLevelsGrid();
+      }
+
+      function renderTierTabs() {
+        const tabs = document.getElementById('tier-tabs');
+        tabs.innerHTML = '';
+        ['ALL'].concat(TIERS.map(function (t) { return t.name; })).forEach(function (name) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          const isActive = activeTierFilter === name;
+          btn.className = isActive
+            ? 'px-gutter-md py-gutter-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-sm uppercase'
+            : 'px-gutter-md py-gutter-xs rounded-full bg-surface-container-high border border-outline-variant text-on-surface font-label text-label-sm uppercase hover:bg-surface-bright';
+          btn.textContent = name;
+          btn.addEventListener('click', function () {
+            SFX.click();
+            activeTierFilter = name;
+            renderTierTabs();
+            renderLevelsGrid();
+          });
+          tabs.appendChild(btn);
+        });
+      }
+
+      function renderLevelsGrid() {
+        const grid = document.getElementById('levels-grid');
+        grid.innerHTML = '';
+        for (let i = 1; i <= 100; i++) {
+          const tier = getTier(i);
+          if (activeTierFilter !== 'ALL' && tier.name !== activeTierFilter) continue;
+          const unlocked = i <= save.unlockedLevel;
+          const stars = save.stars[i] || 0;
+          const best = save.bestTimes[i];
+
+          const card = document.createElement('button');
+          card.type = 'button';
+          card.disabled = !unlocked;
+          card.className = unlocked
+            ? 'p-gutter-md rounded-md bg-surface-container border border-outline-variant flex flex-col gap-gutter-xs text-left hover:border-primary-container hover:bg-surface-container-high transition-colors'
+            : 'p-gutter-md rounded-md bg-surface-container-low border border-outline-variant/40 flex flex-col gap-gutter-xs text-left opacity-50 cursor-not-allowed';
+
+          card.innerHTML =
+            '<div class="flex items-center justify-between w-full">' +
+              '<span class="font-mono text-mono-md ' + (unlocked ? 'text-primary' : 'text-outline') + ' tabular-nums">' + String(i).padStart(2, '0') + '</span>' +
+              '<span class="font-label text-label-sm text-warning">' + (unlocked ? ('★'.repeat(stars) + '☆'.repeat(3 - stars)) : 'LOCKED') + '</span>' +
+            '</div>' +
+            '<span class="font-label text-label-sm ' + tier.color + ' uppercase">' + tier.name + (i % 20 === 0 ? ' ★ BOSS' : '') + '</span>' +
+            '<span class="font-body text-body-sm text-on-surface-variant">' + (best ? 'Best: ' + best.toFixed(1) + 's' : (unlocked ? 'Ready' : 'Locked')) + '</span>';
+
+          if (unlocked) {
+            card.addEventListener('click', function () { startLevel(i); });
+          }
+          grid.appendChild(card);
+        }
+      }
+
+      /* Shop Screen */
+      function openShop() {
+        SFX.click();
+        hideAllScreens();
+        elShop.classList.remove('hidden');
+        renderShop();
+      }
+
+      function renderShop() {
+        document.getElementById('shop-coins').textContent = save.coins;
+        const grid = document.getElementById('shop-grid');
+        grid.innerHTML = '';
+        SKINS.forEach(function (skin) {
+          const owned = save.unlockedSkins.indexOf(skin.id) !== -1;
+          const equipped = save.activeSkin === skin.id;
+          const card = document.createElement('article');
+          card.className = 'p-gutter-md rounded-md bg-surface-container border ' + (equipped ? 'border-primary-container' : 'border-outline-variant') + ' flex flex-col justify-between gap-gutter-md';
+          card.innerHTML =
+            '<div class="flex items-center justify-between gap-gutter-sm">' +
+              '<div>' +
+                '<h3 class="font-title text-title-md text-on-surface">' + skin.name + '</h3>' +
+                '<p class="font-body text-body-sm text-on-surface-variant">' + skin.desc + '</p>' +
+              '</div>' +
+              '<span class="w-8 h-8 rounded-full border border-outline-variant shrink-0" style="background-color:#' + skin.color.toString(16).padStart(6, '0') + '"></span>' +
+            '</div>';
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          if (equipped) {
+            btn.className = 'w-full py-gutter-xs rounded bg-success text-on-success font-label text-label-lg uppercase';
+            btn.textContent = 'Equipped';
+          } else if (owned) {
+            btn.className = 'w-full py-gutter-xs rounded bg-surface-container-high border border-outline-variant text-on-surface font-label text-label-lg uppercase hover:bg-surface-bright';
+            btn.textContent = 'Equip';
+            btn.addEventListener('click', function () {
+              SFX.click();
+              save.activeSkin = skin.id;
+              writeSave(save);
+              renderShop();
+            });
+          } else {
+            const canBuy = save.coins >= skin.price;
+            btn.disabled = !canBuy;
+            btn.className = canBuy
+              ? 'w-full py-gutter-xs rounded bg-primary-container text-on-primary-container font-label text-label-lg uppercase hover:brightness-110'
+              : 'w-full py-gutter-xs rounded bg-surface-container-low text-outline font-label text-label-lg uppercase opacity-60 cursor-not-allowed';
+            btn.textContent = 'Unlock • ' + skin.price + ' Coins';
+            btn.addEventListener('click', function () {
+              if (save.coins >= skin.price) {
+                SFX.win();
+                save.coins -= skin.price;
+                save.unlockedSkins.push(skin.id);
+                save.activeSkin = skin.id;
+                writeSave(save);
+                renderShop();
+              }
+            });
+          }
+          card.appendChild(btn);
+          grid.appendChild(card);
+        });
+      }
+
+      /* Settings Screen */
+      function openSettings() {
+        SFX.click();
+        hideAllScreens();
+        elSettings.classList.remove('hidden');
+        syncSettingsUI();
+      }
+
+      function syncSettingsUI() {
+        document.getElementById('toggle-sfx').textContent = save.sfx ? 'ON' : 'OFF';
+        document.getElementById('toggle-music').textContent = save.music ? 'ON' : 'OFF';
+        document.getElementById('toggle-touch').textContent = save.touchMode.toUpperCase();
+      }
+
+      /* Button Listeners */
+      document.getElementById('btn-play-now').addEventListener('click', function () { startLevel(save.unlockedLevel); });
+      document.getElementById('btn-open-levels').addEventListener('click', openLevelSelect);
+      document.getElementById('btn-open-shop').addEventListener('click', openShop);
+      document.getElementById('btn-open-settings').addEventListener('click', openSettings);
+      document.getElementById('btn-levels-back').addEventListener('click', returnToMenu);
+      document.getElementById('btn-shop-back').addEventListener('click', returnToMenu);
+      document.getElementById('btn-settings-back').addEventListener('click', returnToMenu);
+
+      document.getElementById('btn-hud-retry').addEventListener('click', function () { startLevel(currentLevelNum); });
+      document.getElementById('btn-hud-pause').addEventListener('click', function () {
+        if (gameState !== 'playing') return;
+        SFX.click();
+        gameState = 'paused';
+        openModal({
+          badge: 'SECTOR ' + String(currentLevelNum).padStart(2, '0'),
+          title: 'Game Paused',
+          desc: 'Resume your run, restart the sector, or return to the main menu.',
+          showStats: false,
+          actions: [
+            { label: 'Menu', variant: 'tertiary', onClick: returnToMenu },
+            { label: 'Restart', variant: 'tertiary', onClick: function () { startLevel(currentLevelNum); } },
+            { label: 'Resume', variant: 'primary', onClick: function () { closeModal(); gameState = 'playing'; } }
+          ]
+        });
+      });
+
+      document.getElementById('toggle-sfx').addEventListener('click', function () {
+        save.sfx = !save.sfx;
+        writeSave(save);
+        syncSettingsUI();
+        SFX.click();
+      });
+
+      document.getElementById('toggle-music').addEventListener('click', function () {
+        save.music = !save.music;
+        writeSave(save);
+        syncSettingsUI();
+        SFX.click();
+      });
+
+      document.getElementById('toggle-touch').addEventListener('click', function () {
+        const order = ['auto', 'on', 'off'];
+        save.touchMode = order[(order.indexOf(save.touchMode) + 1) % order.length];
+        writeSave(save);
+        syncSettingsUI();
+        SFX.click();
+      });
+
+      document.getElementById('btn-reset-save').addEventListener('click', function () {
+        save = Object.assign({}, defaultSave);
+        writeSave(save);
+        SFX.click();
+        returnToMenu();
+      });
+
+      /* Keyboard Controls */
+      window.addEventListener('keydown', function (e) {
+        if (e.code === 'ArrowLeft' || e.code === 'KeyA') keys.left = true;
+        if (e.code === 'ArrowRight' || e.code === 'KeyD') keys.right = true;
+        if (e.code === 'ArrowDown' || e.code === 'KeyS' || e.code === 'ShiftLeft') keys.slide = true;
+        if (e.code === 'Space' || e.code === 'ArrowUp' || e.code === 'KeyW') {
+          if (!e.repeat) triggerJump();
+          if (gameState === 'playing') e.preventDefault();
+        }
+        if (e.code === 'KeyR' && gameState === 'playing') startLevel(currentLevelNum);
+        if (e.code === 'Escape' && gameState === 'playing') document.getElementById('btn-hud-pause').click();
+      });
+
+      window.addEventListener('keyup', function (e) {
+        if (e.code === 'ArrowLeft' || e.code === 'KeyA') keys.left = false;
+        if (e.code === 'ArrowRight' || e.code === 'KeyD') keys.right = false;
+        if (e.code === 'ArrowDown' || e.code === 'KeyS' || e.code === 'ShiftLeft') keys.slide = false;
+      });
+
+      /* Touch Controls */
+      function bindHold(id, keyName) {
+        const el = document.getElementById(id);
+        const start = function (e) { e.preventDefault(); keys[keyName] = true; };
+        const end = function (e) { e.preventDefault(); keys[keyName] = false; };
+        el.addEventListener('touchstart', start, { passive: false });
+        el.addEventListener('touchend', end, { passive: false });
+        el.addEventListener('touchcancel', end, { passive: false });
+        el.addEventListener('mousedown', start);
+        el.addEventListener('mouseup', end);
+        el.addEventListener('mouseleave', end);
+      }
+      bindHold('ctrl-left', 'left');
+      bindHold('ctrl-right', 'right');
+      bindHold('ctrl-slide', 'slide');
+
+      const jumpBtn = document.getElementById('ctrl-jump');
+      jumpBtn.addEventListener('touchstart', function (e) { e.preventDefault(); triggerJump(); }, { passive: false });
+      jumpBtn.addEventListener('mousedown', function (e) { e.preventDefault(); triggerJump(); });
+
+      // Init Menu
+      updateMenuStats();
+    })();
+  </script>
+
+
+</body></html>
